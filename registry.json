@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "name": "TaskNexus 官方插件源",
+  "updated_at": "2026-12-04T10:36:04Z",
+  "plugins": [
+    {
+      "id": "feishu",
+      "name": "飞书集成",
+      "description": "提供飞书扫码与 OAuth 登录、账号绑定、任务执行与人工介入卡片通知、飞书成员参数控件以及内置长连接卡片回调监听与 /feishu/ws 桥接。",
+      "author": "TaskNexus",
+      "homepage": "https://github.com/TaskNexus/tasknexus-plugin-lark",
+      "icon": "icon-[ri--message-3-line]",
+      "latest_version": "1.0.2",
+      "versions": [
+        {
+          "version": "1.0.2",
+          "released_at": "2026-12-04T10:36:04Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.1.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-lark/releases/download/v1.0.2/tasknexus-plugin-lark-1.0.2.tnpkg",
+          "sha256": "b6903f2d6c671d6fe7fdffaa14612ca537d7e539a8c9d78f7fe1c9b005ee50a8",
+          "size_bytes": 29910,
+          "changelog": "TaskNexus 飞书集成插件首个公开发布版本（SDK v2.1.0）：支持飞书扫码与 OAuth 登录、账号绑定、任务与人工介入飞书卡片通知、feishu_open_id 参数控件以及内置长连接守护与 /feishu/ws 桥接。"
+        }
+      ]
+    }
+  ]
+}
