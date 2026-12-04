@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-04T10:36:04Z",
+  "updated_at": "2026-12-04T14:50:47Z",
   "plugins": [
     {
       "id": "feishu",
@@ -10,8 +10,18 @@
       "author": "TaskNexus",
       "homepage": "https://github.com/TaskNexus/tasknexus-plugin-lark",
       "icon": "icon-[ri--message-3-line]",
-      "latest_version": "1.0.2",
+      "latest_version": "1.0.3",
       "versions": [
+        {
+          "version": "1.0.3",
+          "released_at": "2026-12-04T14:50:47Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.1.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-lark/releases/download/v1.0.3/tasknexus-plugin-lark-1.0.3.tnpkg",
+          "sha256": "0eac7ec4808b6e9bcdeeefa32347e3fd7de562a95ab721d87781a4927b6db780",
+          "size_bytes": 30253,
+          "changelog": "修复飞书长连接事件循环内同步调用 async_to_sync / Django ORM 导致卡片交互回调（审核通过等）失败的问题。"
+        },
         {
           "version": "1.0.2",
           "released_at": "2026-12-04T10:36:04Z",
