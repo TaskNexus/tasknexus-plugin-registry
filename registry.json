@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-04T14:50:47Z",
+  "updated_at": "2026-12-06T07:11:20Z",
   "plugins": [
     {
       "id": "feishu",
@@ -31,6 +31,27 @@
           "sha256": "b6903f2d6c671d6fe7fdffaa14612ca537d7e539a8c9d78f7fe1c9b005ee50a8",
           "size_bytes": 29910,
           "changelog": "TaskNexus 飞书集成插件首个公开发布版本（SDK v2.1.0）：支持飞书扫码与 OAuth 登录、账号绑定、任务与人工介入飞书卡片通知、feishu_open_id 参数控件以及内置长连接守护与 /feishu/ws 桥接。"
+        }
+      ]
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab 集成",
+      "description": "提供项目级 GitLab OAuth 应用配置、个人多项目 GitLab 账号绑定与令牌自动刷新，以及工作流执行时的 AUTH_GITLAB_* 环境变量自动注入。",
+      "author": "TaskNexus",
+      "homepage": "https://github.com/TaskNexus/tasknexus-plugin-gitlab",
+      "icon": "icon-[ri--gitlab-line]",
+      "latest_version": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "released_at": "2026-12-06T07:11:20Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.2.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-gitlab/releases/download/v1.0.0/tasknexus-plugin-gitlab-1.0.0.tnpkg",
+          "sha256": "20377cc6d28167be35ef6768ff028d44aaac280ae1e06b686b6c0f9de0c8d542",
+          "size_bytes": 21387,
+          "changelog": "TaskNexus GitLab 集成插件首个公开发布版本（SDK v2.2.0）：支持项目级 GitLab OAuth 应用配置、个人多项目 GitLab 账号绑定与令牌自动刷新，以及工作流运行时 AUTH_GITLAB_* 环境变量自动注入。"
         }
       ]
     }
