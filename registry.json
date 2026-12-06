@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-06T07:11:20Z",
+  "updated_at": "2026-12-06T08:13:31Z",
   "plugins": [
     {
       "id": "feishu",
@@ -37,12 +37,22 @@
     {
       "id": "gitlab",
       "name": "GitLab 集成",
-      "description": "提供项目级 GitLab OAuth 应用配置、个人多项目 GitLab 账号绑定与令牌自动刷新，以及工作流执行时的 AUTH_GITLAB_* 环境变量自动注入。",
+      "description": "提供项目级 GitLab OAuth 与 Access Token 配置、仓库下拉搜索、GitLab 仓库参数控件、个人多项目 GitLab 账号绑定与令牌自动刷新，以及工作流执行时的 AUTH_GITLAB_* 环境变量自动注入。",
       "author": "TaskNexus",
       "homepage": "https://github.com/TaskNexus/tasknexus-plugin-gitlab",
       "icon": "icon-[ri--gitlab-line]",
-      "latest_version": "1.0.0",
+      "latest_version": "1.1.0",
       "versions": [
+        {
+          "version": "1.1.0",
+          "released_at": "2026-12-06T08:13:31Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.3.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-gitlab/releases/download/v1.1.0/tasknexus-plugin-gitlab-1.1.0.tnpkg",
+          "sha256": "ca691a1d20170c6ad6f7d47efb35931d6c2e82921eb2e32ddc7da2c2c7100e10",
+          "size_bytes": 28786,
+          "changelog": "新增项目级加密 Access Token 配置与连通性测试、注册 PluginGitProvider 实现全站仓库下拉搜索与服务端同源 Token 复用，并新增 gitlab_project / gitlab_repository / gitlab_repositories 三个仓库下拉参数控件（需宿主 SDK ^2.3.0）。"
+        },
         {
           "version": "1.0.0",
           "released_at": "2026-12-06T07:11:20Z",
