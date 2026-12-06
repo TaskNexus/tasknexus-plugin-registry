@@ -1,8 +1,29 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-06T08:13:31Z",
+  "updated_at": "2026-12-06T10:58:53Z",
   "plugins": [
+    {
+      "id": "ai",
+      "name": "AI 助手与模型管理",
+      "description": "提供 AI 对话助手、项目级模型分组配置及项目级 MCP 服务配置。",
+      "author": "TaskNexus",
+      "homepage": "https://github.com/TaskNexus/tasknexus-plugin-ai",
+      "icon": "icon-[ri--sparkling-2-line]",
+      "latest_version": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "released_at": "2026-12-06T10:58:53Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.4.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-ai/releases/download/v1.0.0/tasknexus-plugin-ai-1.0.0.tnpkg",
+          "sha256": "4713eb092cab739457312661497016b1fd26926d450039b536028512fbbfb750",
+          "size_bytes": 168581,
+          "changelog": "初始发布：提供 AI 对话助手、项目级加密模型分组配置、项目级 MCP 服务配置及 ai.model_groups / ai.mcp_servers 跨插件服务（需宿主 SDK ^2.4.0）。"
+        }
+      ]
+    },
     {
       "id": "feishu",
       "name": "飞书集成",
@@ -10,8 +31,18 @@
       "author": "TaskNexus",
       "homepage": "https://github.com/TaskNexus/tasknexus-plugin-lark",
       "icon": "icon-[ri--message-3-line]",
-      "latest_version": "1.0.3",
+      "latest_version": "1.1.0",
       "versions": [
+        {
+          "version": "1.1.0",
+          "released_at": "2026-12-06T10:58:53Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.4.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-lark/releases/download/v1.1.0/tasknexus-plugin-lark-1.1.0.tnpkg",
+          "sha256": "202dcc9c60e982eeb1e18e0cd8a7c812ad7c55aee6b1bbe06765bb9454f57b13",
+          "size_bytes": 30207,
+          "changelog": "迁移至 @tasknexus/plugin-sdk、@tasknexus/vite-plugin 与 plugin_system.sdk 任务回调及通知负载接口（需宿主 SDK ^2.4.0）。"
+        },
         {
           "version": "1.0.3",
           "released_at": "2026-12-04T14:50:47Z",
@@ -41,8 +72,18 @@
       "author": "TaskNexus",
       "homepage": "https://github.com/TaskNexus/tasknexus-plugin-gitlab",
       "icon": "icon-[ri--gitlab-line]",
-      "latest_version": "1.1.0",
+      "latest_version": "1.2.0",
       "versions": [
+        {
+          "version": "1.2.0",
+          "released_at": "2026-12-06T10:58:53Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.4.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-gitlab/releases/download/v1.2.0/tasknexus-plugin-gitlab-1.2.0.tnpkg",
+          "sha256": "1538251d21ff5ae090d5977d60901ccf6b067169b6f545234b67ea9e9f6ce2d8",
+          "size_bytes": 28886,
+          "changelog": "迁移至 @tasknexus/plugin-sdk、@tasknexus/vite-plugin 与 plugin_system.sdk，并通过 get_services() 注册 gitlab.oauth 跨插件服务（需宿主 SDK ^2.4.0）。"
+        },
         {
           "version": "1.1.0",
           "released_at": "2026-12-06T08:13:31Z",

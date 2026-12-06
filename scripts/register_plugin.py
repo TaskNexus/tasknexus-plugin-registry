@@ -84,6 +84,7 @@ def register_release(
     registry_path.write_text(
         json.dumps(index, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     return index
 
