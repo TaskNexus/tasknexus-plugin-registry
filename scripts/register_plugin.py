@@ -55,6 +55,10 @@ def register_release(
         "changelog": changelog.strip(),
     }
 
+    category = str(manifest.get("category") or "extension").strip().lower() or "extension"
+    raw_tags = manifest.get("tags") or []
+    tags = list(dict.fromkeys(str(tag).strip().lower() for tag in raw_tags if str(tag).strip()))
+
     existing = next((item for item in plugins if item["id"] == plugin_id), None)
     if existing is None:
         existing = {
@@ -64,6 +68,8 @@ def register_release(
             "author": manifest.get("author", ""),
             "homepage": manifest.get("homepage", ""),
             "icon": manifest.get("icon", "icon-[ri--plug-line]"),
+            "category": category,
+            "tags": tags,
             "latest_version": version,
             "versions": [],
         }
@@ -74,6 +80,8 @@ def register_release(
         existing["author"] = manifest.get("author", "")
         existing["homepage"] = manifest.get("homepage", "")
         existing["icon"] = manifest.get("icon", "icon-[ri--plug-line]")
+        existing["category"] = category
+        existing["tags"] = tags
 
     remaining_versions = [
         item for item in existing["versions"] if item["version"] != version

@@ -10,6 +10,12 @@
       "author": "TaskNexus",
       "homepage": "https://github.com/TaskNexus/tasknexus-plugin-ai",
       "icon": "icon-[ri--sparkling-2-line]",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "agent",
+        "mcp"
+      ],
       "latest_version": "1.0.0",
       "versions": [
         {
@@ -31,6 +37,14 @@
       "author": "TaskNexus",
       "homepage": "https://github.com/TaskNexus/tasknexus-plugin-lark",
       "icon": "icon-[ri--message-3-line]",
+      "category": "collaboration",
+      "tags": [
+        "lark",
+        "oauth",
+        "notify",
+        "approval",
+        "mcp"
+      ],
       "latest_version": "1.1.0",
       "versions": [
         {
@@ -72,6 +86,12 @@
       "author": "TaskNexus",
       "homepage": "https://github.com/TaskNexus/tasknexus-plugin-gitlab",
       "icon": "icon-[ri--gitlab-line]",
+      "category": "devops",
+      "tags": [
+        "git",
+        "oauth",
+        "workflow"
+      ],
       "latest_version": "1.2.0",
       "versions": [
         {
