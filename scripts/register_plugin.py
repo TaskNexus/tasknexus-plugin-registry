@@ -1,12 +1,26 @@
 import argparse
+import base64
 from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
 import re
+import tarfile
+import zipfile
 
 SEMVER_PATTERN = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$")
+ICON_CLASS_PATTERN = re.compile(r"^icon-\[[^\s\]]+\]$")
 MAX_RETAINED_OLD_VERSIONS = 10
+MAX_INLINE_ICON_BYTES = 32768
+ICON_MIME_BY_SUFFIX = {
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".gif": "image/gif",
+    ".ico": "image/x-icon",
+}
 
 
 def parse_semver(version: str) -> tuple[int, int, int, str]:
@@ -26,6 +40,60 @@ def compute_sha256_and_size(archive_path: Path) -> tuple[str, int]:
     return digest.hexdigest(), total
 
 
+def read_icon_bytes_from_archive(archive_path: Path, relative_path: str) -> bytes | None:
+    if zipfile.is_zipfile(archive_path):
+        with zipfile.ZipFile(archive_path, "r") as archive:
+            for member in archive.infolist():
+                normalized = member.filename.replace("\\", "/").lstrip("./")
+                if normalized == relative_path or normalized.endswith(f"/{relative_path}"):
+                    return archive.read(member)
+        return None
+    with tarfile.open(archive_path, "r:*") as archive:
+        for member in archive.getmembers():
+            normalized = member.name.replace("\\", "/").lstrip("./")
+            if member.isfile() and (normalized == relative_path or normalized.endswith(f"/{relative_path}")):
+                extracted = archive.extractfile(member)
+                return extracted.read() if extracted is not None else None
+    return None
+
+
+def resolve_registry_icon(
+    raw_icon: object,
+    *,
+    manifest_dir: Path | None,
+    archive_path: Path | None,
+    default: str = "",
+) -> str:
+    value = str(raw_icon or "").strip()
+    if not value:
+        return default
+    if ICON_CLASS_PATTERN.match(value):
+        return value
+    lowered = value.lower()
+    if lowered.startswith(("http://", "https://", "data:image/")) or value.startswith("/"):
+        return value
+    normalized = value.replace("\\", "/").lstrip("./")
+    if normalized.startswith("/") or ".." in normalized.split("/"):
+        raise ValueError(f"插件图标路径不合法：{value}")
+    suffix = Path(normalized).suffix.lower()
+    mime_type = ICON_MIME_BY_SUFFIX.get(suffix)
+    if not mime_type:
+        raise ValueError(f"插件图标文件格式不支持：{normalized}")
+    icon_bytes: bytes | None = None
+    if manifest_dir is not None:
+        candidate = manifest_dir / normalized
+        if candidate.is_file():
+            icon_bytes = candidate.read_bytes()
+    if icon_bytes is None and archive_path is not None and archive_path.is_file():
+        icon_bytes = read_icon_bytes_from_archive(archive_path, normalized)
+    if icon_bytes is None:
+        raise FileNotFoundError(f"未找到插件图标文件：{normalized}")
+    if len(icon_bytes) > MAX_INLINE_ICON_BYTES:
+        raise ValueError(f"插件图标文件超过 {MAX_INLINE_ICON_BYTES} 字节内联限制：{normalized}")
+    encoded = base64.b64encode(icon_bytes).decode("ascii")
+    return f"data:{mime_type};base64,{encoded}"
+
+
 def register_release(
     registry_path: Path,
     manifest: dict,
@@ -34,6 +102,8 @@ def register_release(
     sha256: str,
     size_bytes: int,
     changelog: str,
+    manifest_dir: Path | None = None,
+    archive_path: Path | None = None,
     max_old_versions: int = MAX_RETAINED_OLD_VERSIONS,
 ) -> dict:
     if max_old_versions < 0:
@@ -58,6 +128,18 @@ def register_release(
     category = str(manifest.get("category") or "extension").strip().lower() or "extension"
     raw_tags = manifest.get("tags") or []
     tags = list(dict.fromkeys(str(tag).strip().lower() for tag in raw_tags if str(tag).strip()))
+    resolved_icon = resolve_registry_icon(
+        manifest.get("icon"),
+        manifest_dir=manifest_dir,
+        archive_path=archive_path,
+        default="icon-[ri--plug-line]",
+    )
+    resolved_icon_dark = resolve_registry_icon(
+        manifest.get("icon_dark"),
+        manifest_dir=manifest_dir,
+        archive_path=archive_path,
+        default="",
+    )
 
     existing = next((item for item in plugins if item["id"] == plugin_id), None)
     if existing is None:
@@ -67,19 +149,25 @@ def register_release(
             "description": manifest.get("description", ""),
             "author": manifest.get("author", ""),
             "homepage": manifest.get("homepage", ""),
-            "icon": manifest.get("icon", "icon-[ri--plug-line]"),
+            "icon": resolved_icon,
             "category": category,
             "tags": tags,
             "latest_version": version,
             "versions": [],
         }
+        if resolved_icon_dark:
+            existing["icon_dark"] = resolved_icon_dark
         plugins.append(existing)
     else:
         existing["name"] = manifest["name"]
         existing["description"] = manifest.get("description", "")
         existing["author"] = manifest.get("author", "")
         existing["homepage"] = manifest.get("homepage", "")
-        existing["icon"] = manifest.get("icon", "icon-[ri--plug-line]")
+        existing["icon"] = resolved_icon
+        if resolved_icon_dark:
+            existing["icon_dark"] = resolved_icon_dark
+        else:
+            existing.pop("icon_dark", None)
         existing["category"] = category
         existing["tags"] = tags
 
@@ -117,11 +205,13 @@ def main() -> None:
     parser.add_argument("--max-old-versions", type=int, default=MAX_RETAINED_OLD_VERSIONS)
     args = parser.parse_args()
 
-    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    manifest_path = Path(args.manifest).resolve()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    archive_path = Path(args.archive).resolve() if args.archive else None
     sha256 = args.sha256
     size_bytes = args.size_bytes
-    if args.archive:
-        computed_sha256, computed_size = compute_sha256_and_size(Path(args.archive))
+    if archive_path is not None:
+        computed_sha256, computed_size = compute_sha256_and_size(archive_path)
         sha256 = sha256 or computed_sha256
         size_bytes = size_bytes or computed_size
     if not sha256:
@@ -134,6 +224,8 @@ def main() -> None:
         sha256=sha256,
         size_bytes=size_bytes,
         changelog=args.changelog,
+        manifest_dir=manifest_path.parent,
+        archive_path=archive_path,
         max_old_versions=args.max_old_versions,
     )
     print(f"已更新注册索引：{manifest['id']}@{manifest['version']}")
