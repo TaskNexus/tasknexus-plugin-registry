@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 SEMVER_PATTERN = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$")
+MAX_RETAINED_OLD_VERSIONS = 10
 
 
 def parse_semver(version: str) -> tuple[int, int, int, str]:
@@ -33,7 +34,10 @@ def register_release(
     sha256: str,
     size_bytes: int,
     changelog: str,
+    max_old_versions: int = MAX_RETAINED_OLD_VERSIONS,
 ) -> dict:
+    if max_old_versions < 0:
+        raise ValueError("保留的旧版本数量不能小于 0。")
     index = json.loads(registry_path.read_text(encoding="utf-8"))
     plugins = index["plugins"]
     plugin_id = manifest["id"].strip()
@@ -76,6 +80,7 @@ def register_release(
     ]
     remaining_versions.append(version_record)
     remaining_versions.sort(key=lambda item: parse_semver(item["version"]), reverse=True)
+    remaining_versions = remaining_versions[: max_old_versions + 1]
     existing["versions"] = remaining_versions
     existing["latest_version"] = remaining_versions[0]["version"]
 
@@ -101,6 +106,7 @@ def main() -> None:
     parser.add_argument("--sha256", default="")
     parser.add_argument("--size-bytes", type=int, default=0)
     parser.add_argument("--changelog", default="")
+    parser.add_argument("--max-old-versions", type=int, default=MAX_RETAINED_OLD_VERSIONS)
     args = parser.parse_args()
 
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
@@ -120,6 +126,7 @@ def main() -> None:
         sha256=sha256,
         size_bytes=size_bytes,
         changelog=args.changelog,
+        max_old_versions=args.max_old_versions,
     )
     print(f"已更新注册索引：{manifest['id']}@{manifest['version']}")
 
