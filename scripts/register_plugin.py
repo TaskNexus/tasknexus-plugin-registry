@@ -9,6 +9,7 @@ import tarfile
 import zipfile
 
 SEMVER_PATTERN = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$")
+PLUGIN_ID_PATTERN = re.compile(r"^[a-z][a-z0-9_-]{1,63}$")
 ICON_CLASS_PATTERN = re.compile(r"^icon-\[[^\s\]]+\]$")
 MAX_RETAINED_OLD_VERSIONS = 10
 MAX_INLINE_ICON_BYTES = 32768
@@ -28,6 +29,45 @@ def parse_semver(version: str) -> tuple[int, int, int, str]:
     if not match:
         raise ValueError(f"版本号不合法，仅支持语义化版本：{version}")
     return (int(match.group(1)), int(match.group(2)), int(match.group(3)), version.strip())
+
+
+def validate_semver_range(requirement: str) -> str:
+    clauses = [part.strip() for part in re.split(r"[\s,]+", str(requirement or "").strip()) if part.strip()]
+    if not clauses:
+        raise ValueError("依赖版本约束不能为空。")
+    for clause in clauses:
+        if clause == "*":
+            continue
+        if clause.startswith(("^", "~", ">", "<")) and not clause.startswith((">=", "<=")):
+            parse_semver(clause[1:])
+        elif clause.startswith((">=", "<=", "==")):
+            parse_semver(clause[2:])
+        else:
+            parse_semver(clause)
+    return ",".join(clauses)
+
+
+def normalize_dependencies(
+    raw_dependencies: object,
+    field_name: str,
+    *,
+    self_id: str,
+) -> dict[str, str]:
+    if raw_dependencies is None:
+        return {}
+    if not isinstance(raw_dependencies, dict):
+        raise ValueError(f"插件清单 {field_name} 字段必须是对象。")
+    normalized: dict[str, str] = {}
+    for raw_key, raw_value in raw_dependencies.items():
+        dependency_id = str(raw_key or "").strip()
+        if not PLUGIN_ID_PATTERN.match(dependency_id):
+            raise ValueError(f"插件清单 {field_name} 中的依赖插件 ID 格式不合法：{raw_key}")
+        if dependency_id == self_id:
+            raise ValueError(f"插件 {self_id} 不能在 {field_name} 中依赖自身。")
+        if not isinstance(raw_value, str) or not raw_value.strip():
+            raise ValueError(f"插件清单 {field_name}.{dependency_id} 必须是非空版本约束字符串。")
+        normalized[dependency_id] = validate_semver_range(raw_value)
+    return dict(sorted(normalized.items()))
 
 
 def compute_sha256_and_size(archive_path: Path) -> tuple[str, int]:
@@ -114,6 +154,22 @@ def register_release(
     version = manifest["version"].strip()
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    dependencies = normalize_dependencies(
+        manifest.get("dependencies"),
+        "dependencies",
+        self_id=plugin_id,
+    )
+    optional_dependencies = normalize_dependencies(
+        manifest.get("optional_dependencies"),
+        "optional_dependencies",
+        self_id=plugin_id,
+    )
+    duplicated = sorted(set(dependencies) & set(optional_dependencies))
+    if duplicated:
+        raise ValueError(
+            f"插件清单中不能同时在 dependencies 与 optional_dependencies 声明相同依赖：{'、'.join(duplicated)}。"
+        )
+
     version_record = {
         "version": version,
         "released_at": now_iso,
@@ -124,6 +180,10 @@ def register_release(
         "size_bytes": size_bytes,
         "changelog": changelog.strip(),
     }
+    if dependencies:
+        version_record["dependencies"] = dependencies
+    if optional_dependencies:
+        version_record["optional_dependencies"] = optional_dependencies
 
     category = str(manifest.get("category") or "extension").strip().lower() or "extension"
     raw_tags = manifest.get("tags") or []
@@ -179,6 +239,16 @@ def register_release(
     remaining_versions = remaining_versions[: max_old_versions + 1]
     existing["versions"] = remaining_versions
     existing["latest_version"] = remaining_versions[0]["version"]
+    latest_dependencies = remaining_versions[0].get("dependencies")
+    if latest_dependencies:
+        existing["dependencies"] = latest_dependencies
+    else:
+        existing.pop("dependencies", None)
+    latest_optional_dependencies = remaining_versions[0].get("optional_dependencies")
+    if latest_optional_dependencies:
+        existing["optional_dependencies"] = latest_optional_dependencies
+    else:
+        existing.pop("optional_dependencies", None)
 
     plugins.sort(key=lambda item: item["id"])
     index["updated_at"] = now_iso
