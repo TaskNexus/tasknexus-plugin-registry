@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-21T06:53:37Z",
+  "updated_at": "2026-12-21T06:58:08Z",
   "plugins": [
     {
       "id": "ai",
@@ -141,8 +141,18 @@
         "workflow",
         "mcp"
       ],
-      "latest_version": "0.3.0",
+      "latest_version": "0.3.1",
       "versions": [
+        {
+          "version": "0.3.1",
+          "released_at": "2026-12-21T06:58:08Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.7.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-k8s/releases/download/v0.3.1/tasknexus-plugin-k8s-0.3.1.tnpkg",
+          "sha256": "8ca2bc4006ee0c1a51f842059ee41c53aa3b3cc2d2ce6734fa72ec61b913b529",
+          "size_bytes": 163090,
+          "changelog": "Fix K8s Service Proxy compatibility with kubernetes>=36 ApiClient.param_serialize"
+        },
         {
           "version": "0.3.0",
           "released_at": "2026-12-21T06:53:37Z",
