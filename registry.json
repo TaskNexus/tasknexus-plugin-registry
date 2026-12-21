@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-21T06:58:08Z",
+  "updated_at": "2026-12-21T07:35:27Z",
   "plugins": [
     {
       "id": "ai",
@@ -141,8 +141,18 @@
         "workflow",
         "mcp"
       ],
-      "latest_version": "0.3.1",
+      "latest_version": "0.3.2",
       "versions": [
+        {
+          "version": "0.3.2",
+          "released_at": "2026-12-21T07:35:27Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.7.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-k8s/releases/download/v0.3.2/tasknexus-plugin-k8s-0.3.2.tnpkg",
+          "sha256": "facbc66cfd8df8823113625c8439b235efa30874250f916983d01318d80d8d8c",
+          "size_bytes": 163271,
+          "changelog": "修复 Pod 实时 SSE 日志流 POST 403 CSRF 拦截问题并优化流式 UTF-8 行缓冲"
+        },
         {
           "version": "0.3.1",
           "released_at": "2026-12-21T06:58:08Z",
