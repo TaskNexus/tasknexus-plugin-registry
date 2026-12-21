@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-06T10:58:53Z",
+  "updated_at": "2026-12-21T06:53:37Z",
   "plugins": [
     {
       "id": "ai",
@@ -125,6 +125,66 @@
           "changelog": "TaskNexus GitLab 集成插件首个公开发布版本（SDK v2.2.0）：支持项目级 GitLab OAuth 应用配置、个人多项目 GitLab 账号绑定与令牌自动刷新，以及工作流运行时 AUTH_GITLAB_* 环境变量自动注入。"
         }
       ]
+    },
+    {
+      "id": "k8s",
+      "name": "Kubernetes",
+      "description": "企业级 Kubernetes 多集群管理、项目命名空间隔离、工作负载与实时排障（SSE 日志 / Web Exec 终端）、CI/CD 工作流原生组件与 AI MCP 运维诊断插件。",
+      "author": "TaskNexus",
+      "homepage": "https://github.com/TaskNexus/tasknexus-plugin-k8s",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTMyIDZMNTQuNSAxOVY0NUwzMiA1OEw5LjUgNDVWMTlMMzIgNloiIGZpbGw9IiMwMDMzRkYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjMuMiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjQiIGZpbGw9IiNGRkZGRkYiLz4KICA8cGF0aCBkPSJNMzIgMTVWMjFNMzIgNDNWNDlNMTcuMyAyMy41TDIyLjUgMjYuNU00MS41IDM3LjVMNDYuNyA0MC41TTQ2LjcgMjMuNUw0MS41IDI2LjVNMjIuNSAzNy41TDE3LjMgNDAuNSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "category": "devops",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "devops",
+        "workflow",
+        "mcp"
+      ],
+      "latest_version": "0.3.0",
+      "versions": [
+        {
+          "version": "0.3.0",
+          "released_at": "2026-12-21T06:53:37Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.7.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-k8s/releases/download/v0.3.0/tasknexus-plugin-k8s-0.3.0.tnpkg",
+          "sha256": "5b939832df1ad6ac0b2263cbe0a82990b4fc75a46d9082e7373e7b70f07c519f",
+          "size_bytes": 162960,
+          "changelog": "Add generic CustomObjects CRD query, in-cluster Service Proxy, and cross-plugin cluster access & log stream services"
+        }
+      ],
+      "icon_dark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTMyIDZMNTQuNSAxOVY0NUwzMiA1OEw5LjUgNDVWMTlMMzIgNloiIGZpbGw9IiMzMDcyRkYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjMuMiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjQiIGZpbGw9IiNGRkZGRkYiLz4KICA8cGF0aCBkPSJNMzIgMTVWMjFNMzIgNDNWNDlNMTcuMyAyMy41TDIyLjUgMjYuNU00MS41IDM3LjVMNDYuNyA0MC41TTQ2LjcgMjMuNUw0MS41IDI2LjVNMjIuNSAzNy41TDE3LjMgNDAuNSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "description": "通用 MySQL 实例凭据托管、项目库授权隔离、安全只读 SQL 查询台、跨插件只读查询服务与 AI MCP 数据库只读诊断插件。",
+      "author": "TaskNexus",
+      "homepage": "https://github.com/TaskNexus/tasknexus-plugin-mysql",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSJub25lIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjMEY3NjZFIi8+CiAgPGVsbGlwc2UgY3g9IjIwIiBjeT0iMTIiIHJ4PSIxMCIgcnk9IjQiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTEwIDEyVjIwQzEwIDIyLjIwOTEgMTQuNDc3MiAyNCAyMCAyNEMyNS41MjI4IDI0IDMwIDIyLjIwOTEgMzAgMjBWMTIiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTEwIDIwVjI4QzEwIDMwLjIwOTEgMTQuNDc3MiAzMiAyMCAzMkMyNS41MjI4IDMyIDMwIDMwLjIwOTEgMzAgMjhWMjAiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjwvc3ZnPgo=",
+      "category": "devops",
+      "tags": [
+        "mysql",
+        "database",
+        "sql",
+        "readonly",
+        "mcp"
+      ],
+      "latest_version": "0.1.0",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "released_at": "2026-12-21T06:53:37Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.9.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-mysql/releases/download/v0.1.0/tasknexus-plugin-mysql-0.1.0.tnpkg",
+          "sha256": "d328da542a90d5d314ab97713f7aa1f73dadef41b417cbb903a8c70fb81db2f5",
+          "size_bytes": 27381,
+          "changelog": "Initial release: encrypted MySQL instance management, project database isolation, safe read-only SQL console, cross-plugin query services, and read-only MCP tools"
+        }
+      ],
+      "icon_dark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSJub25lIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjMTRCOEE2Ii8+CiAgPGVsbGlwc2UgY3g9IjIwIiBjeT0iMTIiIHJ4PSIxMCIgcnk9IjQiIHN0cm9rZT0iIzA0MkYyRSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTEwIDEyVjIwQzEwIDIyLjIwOTEgMTQuNDc3MiAyNCAyMCAyNEMyNS41MjI4IDI0IDMwIDIyLjIwOTEgMzAgMjBWMTIiIHN0cm9rZT0iIzA0MkYyRSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTEwIDIwVjI4QzEwIDMwLjIwOTEgMTQuNDc3MiAzMiAyMCAzMkMyNS41MjI4IDMyIDMwIDMwLjIwOTEgMzAgMjhWMjAiIHN0cm9rZT0iIzA0MkYyRSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjwvc3ZnPgo="
     }
   ]
 }
