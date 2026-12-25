@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-25T03:30:55Z",
+  "updated_at": "2026-12-25T03:39:54Z",
   "plugins": [
     {
       "id": "ai",
@@ -292,8 +292,18 @@
         "network",
         "gateway"
       ],
-      "latest_version": "1.0.0",
+      "latest_version": "1.0.1",
       "versions": [
+        {
+          "version": "1.0.1",
+          "released_at": "2026-12-25T03:39:54Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.15.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-tunnel/releases/download/v1.0.1/tasknexus-plugin-tunnel-1.0.1.tnpkg",
+          "sha256": "94ee0bfbed2f95759b6fde4503127934c67b1ad4b9a585ba4d59986b0049c934",
+          "size_bytes": 19848,
+          "changelog": "修复 Django 启动期加载插件时顶层导入宿主 ORM 模型导致的 AppRegistryNotReady 问题。"
+        },
         {
           "version": "1.0.0",
           "released_at": "2026-12-25T03:30:55Z",
