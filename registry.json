@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-25T02:04:08Z",
+  "updated_at": "2026-12-25T02:37:53Z",
   "plugins": [
     {
       "id": "ai",
@@ -16,8 +16,18 @@
         "agent",
         "mcp"
       ],
-      "latest_version": "3.6.0",
+      "latest_version": "3.7.0",
       "versions": [
+        {
+          "version": "3.7.0",
+          "released_at": "2026-12-25T02:37:53Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.14.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-ai/releases/download/v3.7.0/tasknexus-plugin-ai-3.7.0.tnpkg",
+          "sha256": "6e0d59ed9f5f60bf25b4348f7c9b8b89c88305e8acf80d06d81b5abda944ff22",
+          "size_bytes": 306596,
+          "changelog": "将孤儿运行回收与事件清理迁移至 PluginPeriodicTask（Celery Beat）"
+        },
         {
           "version": "3.6.0",
           "released_at": "2026-12-23T07:59:41Z",
