@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-25T03:27:15Z",
+  "updated_at": "2026-12-25T03:30:55Z",
   "plugins": [
     {
       "id": "ai",
@@ -296,12 +296,12 @@
       "versions": [
         {
           "version": "1.0.0",
-          "released_at": "2026-12-25T03:27:15Z",
+          "released_at": "2026-12-25T03:30:55Z",
           "min_platform_version": "1.0.0",
           "sdk_version": "^2.15.0",
           "download_url": "https://github.com/TaskNexus/tasknexus-plugin-tunnel/releases/download/v1.0.0/tasknexus-plugin-tunnel-1.0.0.tnpkg",
-          "sha256": "f9b6e81ae4f4a9313d23361d5761719a0b76241cdfb5a223b1c16ac784c1191e",
-          "size_bytes": 19816,
+          "sha256": "5248064a33805fe05dc61ac9ec02f09c919d274174d5ce2958e7caa2c84b3176",
+          "size_bytes": 19829,
           "changelog": "初始发布公网隧道插件：WSS + yamux 流多路复用反向隧道，一期按能力开关开放 Webhook 工作流触发，支持 K8s 多副本托管与多实例心跳聚合（需宿主 SDK ^2.15.0）。"
         }
       ],
