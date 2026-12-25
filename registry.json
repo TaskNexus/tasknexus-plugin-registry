@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-25T05:35:32Z",
+  "updated_at": "2026-12-25T10:52:08Z",
   "plugins": [
     {
       "id": "ai",
@@ -49,6 +49,44 @@
           "changelog": "初始发布：提供 AI 对话助手、项目级加密模型分组配置、项目级 MCP 服务配置及 ai.model_groups / ai.mcp_servers 跨插件服务（需宿主 SDK ^2.4.0）。"
         }
       ]
+    },
+    {
+      "id": "container_registry",
+      "name": "容器镜像中心",
+      "description": "通用容器镜像存储管理底座（Adapter 架构），首批完整支持阿里云 ACR 个人版与企业版（EE）及标准 OCI Registry，提供多源加密托管、1h 临时登录凭据签发、镜像层体积分析、K8s 线上引用防误删与 PullSecret 同步、安全清理保留策略、Push Webhook 自动触发、工作流组件与 AI MCP 工具。",
+      "author": "TaskNexus",
+      "homepage": "https://github.com/TaskNexus/tasknexus-plugin-container-registry",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUyIiByeD0iMTQiIGZpbGw9IiMwMDMzRkYiLz4KICA8cGF0aCBkPSJNMzIgMTVMNDcgMjMuNVY0MC41TDMyIDQ5TDE3IDQwLjVWMjMuNUwzMiAxNVoiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDE1VjMyTTMyIDMyTDQ3IDIzLjVNMzIgMzJMMTcgMjMuNU0zMiAzMlY0OSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjMuNSIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4K",
+      "category": "devops",
+      "tags": [
+        "registry",
+        "docker",
+        "oci",
+        "aliyun",
+        "acr",
+        "workflow",
+        "mcp"
+      ],
+      "latest_version": "0.2.2",
+      "versions": [
+        {
+          "version": "0.2.2",
+          "released_at": "2026-12-25T10:52:08Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.11.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-container-registry/releases/download/v0.2.2/tasknexus-plugin-container-registry-0.2.2.tnpkg",
+          "sha256": "4aacbe6340923e59763587fc6cb7f31ed4c358aec7849da128407d3b55482bb2",
+          "size_bytes": 55544,
+          "changelog": "适配新版参数命名规范（tn_project_id 等）",
+          "optional_dependencies": {
+            "k8s": ">=0.1.0"
+          }
+        }
+      ],
+      "icon_dark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjUyIiByeD0iMTQiIGZpbGw9IiMzMDcyRkYiLz4KICA8cGF0aCBkPSJNMzIgMTVMNDcgMjMuNVY0MC41TDMyIDQ5TDE3IDQwLjVWMjMuNUwzMiAxNVoiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDE1VjMyTTMyIDMyTDQ3IDIzLjVNMzIgMzJMMTcgMjMuNU0zMiAzMlY0OSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjMuNSIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4K",
+      "optional_dependencies": {
+        "k8s": ">=0.1.0"
+      }
     },
     {
       "id": "feishu",
@@ -204,8 +242,18 @@
         "workflow",
         "mcp"
       ],
-      "latest_version": "0.4.0",
+      "latest_version": "0.6.3",
       "versions": [
+        {
+          "version": "0.6.3",
+          "released_at": "2026-12-25T10:52:08Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.11.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-k8s/releases/download/v0.6.3/tasknexus-plugin-k8s-0.6.3.tnpkg",
+          "sha256": "c5f664dcdc52531fc67b46ccb4ef114e1dca99b2f246d99156de8592a682f656",
+          "size_bytes": 200972,
+          "changelog": "适配新版参数命名规范（tn_project_id 等）"
+        },
         {
           "version": "0.4.0",
           "released_at": "2026-12-23T07:58:48Z",
@@ -288,6 +336,43 @@
         }
       ],
       "icon_dark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSJub25lIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjMTRCOEE2Ii8+CiAgPGVsbGlwc2UgY3g9IjIwIiBjeT0iMTIiIHJ4PSIxMCIgcnk9IjQiIHN0cm9rZT0iIzA0MkYyRSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTEwIDEyVjIwQzEwIDIyLjIwOTEgMTQuNDc3MiAyNCAyMCAyNEMyNS41MjI4IDI0IDMwIDIyLjIwOTEgMzAgMjBWMTIiIHN0cm9rZT0iIzA0MkYyRSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTEwIDIwVjI4QzEwIDMwLjIwOTEgMTQuNDc3MiAzMiAyMCAzMkMyNS41MjI4IDMyIDMwIDMwLjIwOTEgMzAgMjhWMjAiIHN0cm9rZT0iIzA0MkYyRSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjwvc3ZnPgo="
+    },
+    {
+      "id": "tencent_cos",
+      "name": "腾讯云 COS",
+      "description": "腾讯云对象存储（COS）与 CDN 刷新预热统一管理插件：支持平台全局与项目独立多账号凭证、多存储桶接入、CORS 检测与一键配置、STS 浏览器大文件分片直传、预签名临时分享与扫码下载、在线预览编辑、文件中心内网直转、工作流原生组件与参数控件、跨插件存储服务及 AI MCP 工具。",
+      "author": "TaskNexus",
+      "homepage": "https://github.com/TaskNexus/tasknexus-plugin-tencent-cos",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY29zLWJnLWxpZ2h0IiB4MT0iNCIgeTE9IjIiIHgyPSIzNiIgeTI9IjM4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMDUyRDkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDAzM0ZGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSJ1cmwoI2Nvcy1iZy1saWdodCkiLz4KICA8cGF0aCBkPSJNMTMuNSAyNy41SDI3LjJDMzAuNCAyNy41IDMyLjggMjUuMSAzMi44IDIyLjFDMzIuOCAxOS4zIDMwLjcgMTcuMSAyOCAxNi44QzI3LjIgMTMuNCAyNC4xIDExIDIwLjUgMTFDMTYuMiAxMSAxMi44IDE0LjMgMTIuNiAxOC41QzkuOSAxOC45IDcuOCAyMS4xIDcuOCAyMy44QzcuOCAyNS45IDkuNSAyNy41IDExLjcgMjcuNUgxMy41WiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjk2Ii8+CiAgPHBhdGggZD0iTTIwLjMgMTUuOEwyNS4xIDE4LjVWMjMuOUwyMC4zIDI2LjZMMTUuNSAyMy45VjE4LjVMMjAuMyAxNS44WiIgZmlsbD0iIzAwMzNGRiIvPgogIDxwYXRoIGQ9Ik0yMC4zIDE1LjhMMjUuMSAxOC41TDIwLjMgMjEuMkwxNS41IDE4LjVMMjAuMyAxNS44WiIgZmlsbD0iIzREODhGRiIvPgogIDxwYXRoIGQ9Ik0yMC4zIDIxLjJMMjUuMSAxOC41VjIzLjlMMjAuMyAyNi42VjIxLjJaIiBmaWxsPSIjMDAyNEI4Ii8+Cjwvc3ZnPgo=",
+      "category": "devops",
+      "tags": [
+        "cos",
+        "tencent",
+        "cdn",
+        "storage",
+        "workflow",
+        "mcp"
+      ],
+      "latest_version": "1.1.2",
+      "versions": [
+        {
+          "version": "1.1.2",
+          "released_at": "2026-12-25T10:52:08Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.11.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-tencent-cos/releases/download/v1.1.2/tasknexus-plugin-tencent-cos-1.1.2.tnpkg",
+          "sha256": "058f8ec00b18466f65f46f9b5a0944a8c763926811f99dd386f42c895c1aab80",
+          "size_bytes": 155657,
+          "changelog": "适配新版参数命名规范（tn_project_id 等）",
+          "optional_dependencies": {
+            "file_center": ">=1.0.0"
+          }
+        }
+      ],
+      "icon_dark": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSJub25lIj4KICA8cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjM5IiBoZWlnaHQ9IjM5IiByeD0iNy41IiBmaWxsPSIjMTAxODI4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjE0Ii8+CiAgPHBhdGggZD0iTTEzLjUgMjcuNUgyNy4yQzMwLjQgMjcuNSAzMi44IDI1LjEgMzIuOCAyMi4xQzMyLjggMTkuMyAzMC43IDE3LjEgMjggMTYuOEMyNy4yIDEzLjQgMjQuMSAxMSAyMC41IDExQzE2LjIgMTEgMTIuOCAxNC4zIDEyLjYgMTguNUM5LjkgMTguOSA3LjggMjEuMSA3LjggMjMuOEM3LjggMjUuOSA5LjUgMjcuNSAxMS43IDI3LjVIMTMuNVoiIGZpbGw9IiMzQjgyRjYiLz4KICA8cGF0aCBkPSJNMjAuMyAxNS44TDI1LjEgMTguNVYyMy45TDIwLjMgMjYuNkwxNS41IDIzLjlWMTguNUwyMC4zIDE1LjhaIiBmaWxsPSIjRUZGNkZGIi8+CiAgPHBhdGggZD0iTTIwLjMgMTUuOEwyNS4xIDE4LjVMMjAuMyAyMS4yTDE1LjUgMTguNUwyMC4zIDE1LjhaIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBhdGggZD0iTTIwLjMgMjEuMkwyNS4xIDE4LjVWMjMuOUwyMC4zIDI2LjZWMjEuMloiIGZpbGw9IiNCRkRCRkUiLz4KPC9zdmc+Cg==",
+      "optional_dependencies": {
+        "file_center": ">=1.0.0"
+      }
     },
     {
       "id": "tunnel",
