@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-25T10:52:08Z",
+  "updated_at": "2026-12-28T09:49:06Z",
   "plugins": [
     {
       "id": "ai",
@@ -242,8 +242,18 @@
         "workflow",
         "mcp"
       ],
-      "latest_version": "0.6.3",
+      "latest_version": "0.7.0",
       "versions": [
+        {
+          "version": "0.7.0",
+          "released_at": "2026-12-28T09:49:06Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.11.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-k8s/releases/download/v0.7.0/tasknexus-plugin-k8s-0.7.0.tnpkg",
+          "sha256": "915b98b44ba8026db9e788c1d0762e7a7127f1fca7c62b02f35865d620826780",
+          "size_bytes": 204965,
+          "changelog": "重新设计左侧导航栏为单栏一体化浮窗：合并原集群热键栏与资源树，内置可搜索集群/命名空间 Popover 切换器、全量资源图标与宿主统一选中态、折叠态异常提醒角标，并支持跨工作负载详情页常驻。"
+        },
         {
           "version": "0.6.3",
           "released_at": "2026-12-25T10:52:08Z",
