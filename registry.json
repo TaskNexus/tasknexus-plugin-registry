@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-28T09:49:06Z",
+  "updated_at": "2026-12-28T10:18:15Z",
   "plugins": [
     {
       "id": "ai",
@@ -16,8 +16,18 @@
         "agent",
         "mcp"
       ],
-      "latest_version": "3.7.0",
+      "latest_version": "3.8.0",
       "versions": [
+        {
+          "version": "3.8.0",
+          "released_at": "2026-12-28T10:18:02Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.17.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-ai/releases/download/v3.8.0/tasknexus-plugin-ai-3.8.0.tnpkg",
+          "sha256": "cd35d3e516ceb30128b51ec20f324b7256669a666ebb226cae526293596cd27c",
+          "size_bytes": 308900,
+          "changelog": "接入平台数据自动清理扩展点：支持任务删除级联清理工作流节点会话，以及历史 AI 运行与过期会话清理"
+        },
         {
           "version": "3.7.0",
           "released_at": "2026-12-25T02:37:53Z",
@@ -67,8 +77,21 @@
         "workflow",
         "mcp"
       ],
-      "latest_version": "0.2.2",
+      "latest_version": "0.3.0",
       "versions": [
+        {
+          "version": "0.3.0",
+          "released_at": "2026-12-28T10:18:15Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.17.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-container-registry/releases/download/v0.3.0/tasknexus-plugin-container-registry-0.3.0.tnpkg",
+          "sha256": "6939bf106b833c903626abf14f4d2a29dc0d519e7450750e504983466f12bcf5",
+          "size_bytes": 56762,
+          "changelog": "接入平台数据自动清理扩展点：支持容器镜像中心历史操作审计日志自动清理",
+          "optional_dependencies": {
+            "k8s": ">=0.1.0"
+          }
+        },
         {
           "version": "0.2.2",
           "released_at": "2026-12-25T10:52:08Z",
@@ -242,8 +265,18 @@
         "workflow",
         "mcp"
       ],
-      "latest_version": "0.7.0",
+      "latest_version": "0.8.0",
       "versions": [
+        {
+          "version": "0.8.0",
+          "released_at": "2026-12-28T10:18:09Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.17.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-k8s/releases/download/v0.8.0/tasknexus-plugin-k8s-0.8.0.tnpkg",
+          "sha256": "7409814f49d7e072f322f3bf3b539975e84ef4746b1c82782f142a20543b24b8",
+          "size_bytes": 206185,
+          "changelog": "接入平台数据自动清理扩展点：支持 Kubernetes 历史操作审计日志自动清理"
+        },
         {
           "version": "0.7.0",
           "released_at": "2026-12-28T09:49:06Z",
@@ -322,8 +355,18 @@
         "readonly",
         "mcp"
       ],
-      "latest_version": "0.2.0",
+      "latest_version": "0.3.0",
       "versions": [
+        {
+          "version": "0.3.0",
+          "released_at": "2026-12-28T10:18:12Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.17.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-mysql/releases/download/v0.3.0/tasknexus-plugin-mysql-0.3.0.tnpkg",
+          "sha256": "628bd88b5e8885c075677dfcb2d5c6959d772bbac8c2ff018dae4ed803ee68e8",
+          "size_bytes": 35585,
+          "changelog": "接入平台数据自动清理扩展点：支持 MySQL 历史只读查询审计日志自动清理"
+        },
         {
           "version": "0.2.0",
           "released_at": "2026-12-23T07:59:10Z",
@@ -363,8 +406,21 @@
         "workflow",
         "mcp"
       ],
-      "latest_version": "1.1.2",
+      "latest_version": "1.2.0",
       "versions": [
+        {
+          "version": "1.2.0",
+          "released_at": "2026-12-28T10:18:05Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.17.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-tencent-cos/releases/download/v1.2.0/tasknexus-plugin-tencent-cos-1.2.0.tnpkg",
+          "sha256": "0cf399ae354ef5c5af3fce4aa141a71a9f201beec92e284b3bb0e70bb5501969",
+          "size_bytes": 157456,
+          "changelog": "接入平台数据自动清理扩展点：支持终态 COS 传输作业与历史操作审计日志自动清理",
+          "optional_dependencies": {
+            "file_center": ">=1.0.0"
+          }
+        },
         {
           "version": "1.1.2",
           "released_at": "2026-12-25T10:52:08Z",
