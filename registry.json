@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-28T10:18:15Z",
+  "updated_at": "2026-12-29T03:22:04Z",
   "plugins": [
     {
       "id": "ai",
@@ -16,8 +16,18 @@
         "agent",
         "mcp"
       ],
-      "latest_version": "3.8.0",
+      "latest_version": "3.8.1",
       "versions": [
+        {
+          "version": "3.8.1",
+          "released_at": "2026-12-29T03:21:52Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.17.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-ai/releases/download/v3.8.1/tasknexus-plugin-ai-3.8.1.tnpkg",
+          "sha256": "818681bcb4ac58024aaabb5c87b9f9b3cb290cca0248d8d97916970bc1a72f42",
+          "size_bytes": 308992,
+          "changelog": "流水线协作会话评论人及审批放行/驳回人补齐用户头像展示。"
+        },
         {
           "version": "3.8.0",
           "released_at": "2026-12-28T10:18:02Z",
@@ -77,8 +87,21 @@
         "workflow",
         "mcp"
       ],
-      "latest_version": "0.3.0",
+      "latest_version": "0.3.1",
       "versions": [
+        {
+          "version": "0.3.1",
+          "released_at": "2026-12-29T03:22:00Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.17.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-container-registry/releases/download/v0.3.1/tasknexus-plugin-container-registry-0.3.1.tnpkg",
+          "sha256": "c4fe95f085738b5decd008a67e0f774352d5533c2011d3533717ca82ffef7362",
+          "size_bytes": 56898,
+          "changelog": "镜像仓库审计日志列表补齐操作人头像展示。",
+          "optional_dependencies": {
+            "k8s": ">=0.1.0"
+          }
+        },
         {
           "version": "0.3.0",
           "released_at": "2026-12-28T10:18:15Z",
@@ -126,8 +149,18 @@
         "approval",
         "mcp"
       ],
-      "latest_version": "2.0.0",
+      "latest_version": "2.2.0",
       "versions": [
+        {
+          "version": "2.2.0",
+          "released_at": "2026-12-29T03:21:44Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.13.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-lark/releases/download/v2.2.0/tasknexus-plugin-lark-2.2.0.tnpkg",
+          "sha256": "e0701a85e84011a2c3deaaa957e2a4e8070a5d56c7d9df06fee7298117f949f7",
+          "size_bytes": 95645,
+          "changelog": "飞书 OAuth 登录/绑定时，若当前账号未设置头像则自动同步飞书头像；补齐飞书用户选择器与绑定卡片的头像展示及失败回退。"
+        },
         {
           "version": "2.0.0",
           "released_at": "2026-12-25T02:04:08Z",
@@ -195,8 +228,18 @@
         "workflow",
         "trigger"
       ],
-      "latest_version": "1.5.0",
+      "latest_version": "1.5.1",
       "versions": [
+        {
+          "version": "1.5.1",
+          "released_at": "2026-12-29T03:21:48Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.16.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-gitlab/releases/download/v1.5.1/tasknexus-plugin-gitlab-1.5.1.tnpkg",
+          "sha256": "ba51ed79e64f86e890bb1908654728ad688985198bab0d78f583d1150c6696da",
+          "size_bytes": 48351,
+          "changelog": "个人资料中的 GitLab 绑定卡片改用带加载失败回退的 Avatar 组件展示头像。"
+        },
         {
           "version": "1.5.0",
           "released_at": "2026-12-25T05:35:32Z",
@@ -265,8 +308,18 @@
         "workflow",
         "mcp"
       ],
-      "latest_version": "0.8.0",
+      "latest_version": "0.8.1",
       "versions": [
+        {
+          "version": "0.8.1",
+          "released_at": "2026-12-29T03:21:56Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.17.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-k8s/releases/download/v0.8.1/tasknexus-plugin-k8s-0.8.1.tnpkg",
+          "sha256": "ada0d01c16fec66115cb9e9b2ae085a2c6d3cbf75efa1efcd7cd15dbc789e42a",
+          "size_bytes": 206529,
+          "changelog": "Kubernetes 审计日志表格与详情面板补齐操作人头像展示。"
+        },
         {
           "version": "0.8.0",
           "released_at": "2026-12-28T10:18:09Z",
@@ -406,8 +459,21 @@
         "workflow",
         "mcp"
       ],
-      "latest_version": "1.2.0",
+      "latest_version": "1.2.1",
       "versions": [
+        {
+          "version": "1.2.1",
+          "released_at": "2026-12-29T03:22:04Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.17.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-tencent-cos/releases/download/v1.2.1/tasknexus-plugin-tencent-cos-1.2.1.tnpkg",
+          "sha256": "1a0123c916c4f856b82fccddb10780ffcbcdcf16c5876c0d0c5da3079212ad17",
+          "size_bytes": 157623,
+          "changelog": "腾讯云 COS 传输任务与审计日志弹窗补齐操作人头像展示。",
+          "optional_dependencies": {
+            "file_center": ">=1.0.0"
+          }
+        },
         {
           "version": "1.2.0",
           "released_at": "2026-12-28T10:18:05Z",
