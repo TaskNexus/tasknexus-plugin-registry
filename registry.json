@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-30T13:27:51Z",
+  "updated_at": "2026-12-31T02:28:59Z",
   "plugins": [
     {
       "id": "ai",
@@ -217,7 +217,7 @@
     {
       "id": "github",
       "name": "GitHub 集成",
-      "description": "提供项目级 GitHub OAuth 与 Access Token 配置、仓库下拉搜索、GitHub 仓库参数控件、个人多项目 GitHub 账号绑定与令牌刷新、工作流执行时 AUTH_GITHUB_* 环境变量注入，以及 Push / PR / Tag / Actions Workflow Run / Release 5 类工作流自动触发器与 MCP 查询工具。",
+      "description": "纯 App 架构 GitHub 集成插件：同时支持 GitHub OAuth App（项目一键授权）与 GitHub App（RS256 JWT + Installation Token 自动续期），提供仓库下拉与参数控件、个人多项目 OAuth 绑定与 AUTH_GITHUB_* 注入、4 个工作流组件、5 类 Webhook 自动触发器及 MCP 查询工具。",
       "author": "TaskNexus",
       "homepage": "https://github.com/TaskNexus/tasknexus-plugin-github",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzI0MjkyRiI+CiAgPHBhdGggZD0iTTEyIDEuMjdhMTEgMTEgMCAwMC0zLjQ4IDIxLjQ2Yy41NS4wOS43My0uMjguNzMtLjU1di0xLjg0Yy0zLjAzLjY0LTMuNjctMS40Ni0zLjY3LTEuNDYtLjU1LTEuMjktMS4yOC0xLjY1LTEuMjgtMS42NS0uOTItLjY1LjEtLjY1LjEtLjY1IDEuMSAwIDEuNzMgMS4xIDEuNzMgMS4xLjkyIDEuNjUgMi41NyAxLjIgMy4yMS45MmEyLjE2IDIuMTYgMCAwMS42NC0xLjQ3Yy0yLjQ3LS4yNy01LjA0LTEuMTktNS4wNC01LjUgMC0xLjEuNDYtMi4xIDEuMi0yLjg0YTMuNzYgMy43NiAwIDAxMC0yLjkzcy45MS0uMjggMy4xMSAxLjFjMS44LS40OSAzLjctLjQ5IDUuNSAwIDIuMS0xLjM4IDMuMDItMS4xIDMuMDItMS4xYTMuNzYgMy43NiAwIDAxMCAyLjkzYy44My43NCAxLjIgMS43NCAxLjIgMi45NCAwIDQuMjEtMi41NyA1LjEzLTUuMDQgNS40LjQ1LjM3LjgyLjkyLjgyIDIuMDJ2My4wM2MwIC4yNy4xLjY0LjczLjU1QTExIDExIDAgMDAxMiAxLjI3Ii8+Cjwvc3ZnPgo=",
@@ -230,8 +230,18 @@
         "trigger",
         "mcp"
       ],
-      "latest_version": "1.0.0",
+      "latest_version": "1.1.0",
       "versions": [
+        {
+          "version": "1.1.0",
+          "released_at": "2026-12-31T02:28:59Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.16.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-github/releases/download/v1.1.0/tasknexus-plugin-github-1.1.0.tnpkg",
+          "sha256": "bf8eb7acefa669f971974fd5e78c59ce38b4d1f42ae2661b1b772f6144dd9f22",
+          "size_bytes": 4170419,
+          "changelog": "彻底移除手填 PAT，升级为纯 App 架构，同时支持 GitHub OAuth App 项目一键授权与 GitHub App（RS256 JWT + Installation Token 自动续期 + 已安装组织自动检测）。"
+        },
         {
           "version": "1.0.0",
           "released_at": "2026-12-30T13:27:51Z",
