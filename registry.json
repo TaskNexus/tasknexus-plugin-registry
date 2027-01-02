@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "TaskNexus 官方插件源",
-  "updated_at": "2026-12-31T02:28:59Z",
+  "updated_at": "2027-01-02T14:46:28Z",
   "plugins": [
     {
       "id": "ai",
@@ -87,8 +87,21 @@
         "workflow",
         "mcp"
       ],
-      "latest_version": "0.3.1",
+      "latest_version": "0.3.7",
       "versions": [
+        {
+          "version": "0.3.7",
+          "released_at": "2027-01-02T14:46:28Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.17.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-container-registry/releases/download/v0.3.7/tasknexus-plugin-container-registry-0.3.7.tnpkg",
+          "sha256": "4c874a1f1e63ed781d3a55845852d020d94135812a23b35088313b2d1b97e738",
+          "size_bytes": 4301531,
+          "changelog": "统一所有任务创建入口命名规范与 255 字符安全截断",
+          "optional_dependencies": {
+            "k8s": ">=0.1.0"
+          }
+        },
         {
           "version": "0.3.1",
           "released_at": "2026-12-29T03:22:00Z",
@@ -149,8 +162,18 @@
         "approval",
         "mcp"
       ],
-      "latest_version": "2.2.0",
+      "latest_version": "2.2.5",
       "versions": [
+        {
+          "version": "2.2.5",
+          "released_at": "2027-01-02T14:46:28Z",
+          "min_platform_version": "1.0.0",
+          "sdk_version": "^2.13.0",
+          "download_url": "https://github.com/TaskNexus/tasknexus-plugin-lark/releases/download/v2.2.5/tasknexus-plugin-lark-2.2.5.tnpkg",
+          "sha256": "5ec9300bc190f36fb9f4ec1410df9c5cdb3fde8f5c6f1ab469ab638a629fc100",
+          "size_bytes": 4552989,
+          "changelog": "统一所有任务创建入口命名规范与 255 字符安全截断"
+        },
         {
           "version": "2.2.0",
           "released_at": "2026-12-29T03:21:44Z",
